@@ -5,6 +5,7 @@ import pinoHttp from 'pino-http';
 import swaggerUi from 'swagger-ui-express';
 import { openapiSpec } from './docs/openapi.js';
 import { authRouter, publicAuthRouter } from './auth/auth.routes.js';
+import { bookingsRouter } from './bookings/bookings.routes.js';
 import { errorHandler, notFoundHandler } from './errors.js';
 import { healthRouter } from './health/health.routes.js';
 import { logger } from './logger.js';
@@ -40,6 +41,7 @@ export function createApp() {
   api.use(requireAuth);
   api.use(authRouter);
   api.use('/lecturer', requireRole(Role.LECTURER), officeHoursRouter);
+  api.use('/bookings', requireRole(Role.STUDENT), bookingsRouter);
 
   app.use('/api/v1', api);
 

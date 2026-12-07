@@ -9,6 +9,8 @@ const protectedRoutes = [
   { method: 'get', path: '/api/v1/lecturer/office-hours' },
   { method: 'post', path: '/api/v1/lecturer/office-hours' },
   { method: 'delete', path: '/api/v1/lecturer/office-hours/c0000000-0000-4000-8000-000000000001' },
+  { method: 'post', path: '/api/v1/bookings' },
+  { method: 'get', path: '/api/v1/bookings/mine' },
 ];
 
 describe('route protection', () => {
