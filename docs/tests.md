@@ -180,6 +180,33 @@ it('demo login is off when the flag is false', async () => {
 
 Pełny przykład: `test/auth.int.test.js`.
 
+## Test wyścigu
+
+`test/booking-race.int.test.js` sprawdza, że slotu nie da się przepełnić, nawet gdy wielu studentów zapisuje się
+**w tej samej chwili**. Test wysyła prawdziwe zapytania HTTP równolegle (`Promise.all`), a każdy student ma własnego
+agenta, czyli własne ciasteczko logowania. Scenariusze:
+
+| Slot | Kto rezerwuje | Oczekiwany wynik |
+|---|---|---|
+| pojemność 1 | 20 różnych studentów | 1 × 201, 19 × 409 `SLOT_FULL` |
+| pojemność 5 | 20 różnych studentów | 5 × 201, 15 × 409 `SLOT_FULL` |
+| pojemność 5 | 1 student, 5 zapytań naraz | 1 × 201, 4 × 409 `ALREADY_BOOKED` |
+
+Po każdym scenariuszu test sprawdza w bazie, że `bookedCount` równa się liczbie rezerwacji `CONFIRMED` i nie przekracza
+pojemności, a każda udana rezerwacja ma dokładnie jeden wiersz `PENDING` w `outbox_events`.
+
+Ostatni scenariusz używa pojemności 5 celowo: przy pojemności 1 pozostałe zapytania tego studenta dostałyby
+`SLOT_FULL`, bo slot byłby już pełny, zanim przyszłaby ich kolej.
+
+Wynik wyścigu może zależeć od przypadku, dlatego przed oddaniem zmian w rezerwacjach uruchom test 5 razy z rzędu
+(w folderze `backend/`, PowerShell):
+
+```powershell
+1..5 | ForEach-Object { npm run test:int -- booking-race }
+```
+
+Każde z 5 uruchomień musi zakończyć się `3 passed`.
+
 ## Testy jednostkowe
 
 Test jednostkowy sprawdza jedną funkcję bez bazy i bez Expressa (np. `src/office-hours/slot-generator.test.js`).
