@@ -43,6 +43,10 @@ describe('outbox worker', () => {
     expect(sendMail).toHaveBeenCalledWith(
       expect.objectContaining({ to: student.email, subject: expect.stringContaining('Potwierdzenie') }),
     );
+    // the confirmation carries the calendar invitation
+    const message = vi.mocked(sendMail).mock.calls[0][0];
+    expect(message.icalEvent.method).toBe('REQUEST');
+    expect(message.icalEvent.content).toContain('METHOD:REQUEST');
     const saved = await prisma.outboxEvent.findUnique({ where: { id: event.id } });
     expect(saved.status).toBe(OutboxStatus.SENT);
     expect(saved.sentAt).not.toBeNull();

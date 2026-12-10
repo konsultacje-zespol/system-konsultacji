@@ -10,6 +10,7 @@ import { errorHandler, notFoundHandler } from './errors.js';
 import { healthRouter } from './health/health.routes.js';
 import { logger } from './logger.js';
 import { requireAuth, requireRole } from './middleware/auth.js';
+import { calendarRouter } from './notifications/calendar.routes.js';
 import { officeHoursRouter } from './office-hours/office-hours.routes.js';
 
 // Builds the Express app. It does NOT call listen and does NOT start background jobs,
@@ -42,6 +43,7 @@ export function createApp() {
   api.use(authRouter);
   api.use('/lecturer', requireRole(Role.LECTURER), officeHoursRouter);
   api.use('/bookings', requireRole(Role.STUDENT), bookingsRouter);
+  api.use('/bookings', requireRole(Role.STUDENT), calendarRouter);
 
   app.use('/api/v1', api);
 
