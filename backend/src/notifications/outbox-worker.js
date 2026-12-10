@@ -8,6 +8,7 @@ import {
   bookingCancelledByStudentEmail,
   bookingConfirmedEmail,
 } from './email-texts.js';
+import { buildInvitation } from './invitation.js';
 import { sendMail } from './mail.js';
 
 const MAX_ATTEMPTS = 3;
@@ -54,7 +55,15 @@ async function sendOne(event) {
     }
 
     const { subject, text } = buildEmail(event.type, data);
-    await sendMail({ to: event.recipient, subject, text });
+
+    // The confirmation carries a calendar invitation that Outlook adds to the calendar.
+    // (Cancellation invitations, METHOD:CANCEL, are added in sprint 3.)
+    let icalEvent;
+    if (event.type === OutboxType.BOOKING_CONFIRMED) {
+      icalEvent = { method: 'REQUEST', content: buildInvitation(data, 'REQUEST') };
+    }
+
+    await sendMail({ to: event.recipient, subject, text, icalEvent });
 
     await prisma.outboxEvent.update({
       where: { id: event.id },
