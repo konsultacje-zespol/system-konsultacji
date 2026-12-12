@@ -13,6 +13,7 @@ import { logger } from './logger.js';
 import { requireAuth, requireRole } from './middleware/auth.js';
 import { calendarRouter } from './notifications/calendar.routes.js';
 import { officeHoursRouter } from './office-hours/office-hours.routes.js';
+import { scheduleRouter } from './schedule/schedule.routes.js';
 
 // Builds the Express app. It does NOT call listen and does NOT start background jobs,
 // so tests can use createApp() directly (server.js starts the real server).
@@ -43,6 +44,7 @@ export function createApp() {
   api.use(requireAuth);
   api.use(authRouter);
   api.use('/lecturer', requireRole(Role.LECTURER), officeHoursRouter);
+  api.use('/lecturer', requireRole(Role.LECTURER), scheduleRouter);
   api.use('/lecturers', requireRole(Role.STUDENT), lecturersRouter);
   api.use('/bookings', requireRole(Role.STUDENT), bookingsRouter);
   api.use('/bookings', requireRole(Role.STUDENT), calendarRouter);
