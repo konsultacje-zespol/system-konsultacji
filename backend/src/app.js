@@ -8,6 +8,7 @@ import { authRouter, publicAuthRouter } from './auth/auth.routes.js';
 import { bookingsRouter } from './bookings/bookings.routes.js';
 import { errorHandler, notFoundHandler } from './errors.js';
 import { healthRouter } from './health/health.routes.js';
+import { lecturersRouter } from './lecturers/lecturers.routes.js';
 import { logger } from './logger.js';
 import { requireAuth, requireRole } from './middleware/auth.js';
 import { calendarRouter } from './notifications/calendar.routes.js';
@@ -42,6 +43,7 @@ export function createApp() {
   api.use(requireAuth);
   api.use(authRouter);
   api.use('/lecturer', requireRole(Role.LECTURER), officeHoursRouter);
+  api.use('/lecturers', requireRole(Role.STUDENT), lecturersRouter);
   api.use('/bookings', requireRole(Role.STUDENT), bookingsRouter);
   api.use('/bookings', requireRole(Role.STUDENT), calendarRouter);
 
