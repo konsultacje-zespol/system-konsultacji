@@ -7,6 +7,8 @@ import ForbiddenPage from './pages/ForbiddenPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import DevPage from './pages/DevPage.jsx';
+import OfficeHoursPage from './pages/lecturer/OfficeHoursPage.jsx';
+import NewOfficeHourPage from './pages/lecturer/NewOfficeHourPage.jsx';
 
 const routes = [
   { path: '/login', element: <LoginPage /> },
@@ -27,8 +29,8 @@ const routes = [
         element: <RequireRole role="LECTURER" />,
         children: [
           { path: '/lecturer/schedule', element: <PlaceholderPage titleKey="pages.lecturerSchedule" /> },
-          { path: '/lecturer/office-hours', element: <PlaceholderPage titleKey="pages.officeHours" /> },
-          { path: '/lecturer/office-hours/new', element: <PlaceholderPage titleKey="pages.newOfficeHour" /> },
+          { path: '/lecturer/office-hours', element: <OfficeHoursPage /> },
+          { path: '/lecturer/office-hours/new', element: <NewOfficeHourPage /> },
         ],
       },
       {
