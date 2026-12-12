@@ -1,8 +1,10 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import styles from './Select.module.scss';
 
 // reusable select dropdown component with label and accessible error state
-export default function Select({ label, error, id, className = '', children, ...selectProps }) {
+// forwardRef passes the ref to the real <select>, so react-hook-form's register() can read and set its value
+// (in React 18 a function component does not receive `ref` as a normal prop)
+const Select = forwardRef(function Select({ label, error, id, className = '', children, ...selectProps }, ref) {
   // generate a unique id fallback to link the label, select, and error message
   const generatedId = useId();
   const selectId = id || generatedId;
@@ -16,6 +18,7 @@ export default function Select({ label, error, id, className = '', children, ...
       {/* render native select with option children and validation aria attributes */}
       <select
         {...selectProps}
+        ref={ref}
         id={selectId}
         className={error ? `${styles.select} ${styles.selectError}` : styles.select}
         aria-invalid={error ? true : undefined}
@@ -31,4 +34,6 @@ export default function Select({ label, error, id, className = '', children, ...
       )}
     </div>
   );
-}
+});
+
+export default Select;
