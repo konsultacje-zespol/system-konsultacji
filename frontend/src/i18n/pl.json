@@ -83,6 +83,101 @@
     "forbidden": "Brak uprawnień",
     "notFound": "Nie znaleziono strony"
   },
+  "weekdays": {
+    "short": {
+      "1": "pon",
+      "2": "wt",
+      "3": "śr",
+      "4": "czw",
+      "5": "pt",
+      "6": "sob",
+      "7": "nd"
+    },
+    "long": {
+      "1": "poniedziałek",
+      "2": "wtorek",
+      "3": "środa",
+      "4": "czwartek",
+      "5": "piątek",
+      "6": "sobota",
+      "7": "niedziela"
+    }
+  },
+  "officeHourDescription": {
+    "once": "Jednorazowo",
+    "weekly": "Co tydzień: {{days}}",
+    "slots": "sloty {{minutes}} min",
+    "people_one": "{{count}} os.",
+    "people_few": "{{count}} os.",
+    "people_many": "{{count}} os.",
+    "people_other": "{{count}} os."
+  },
+  "lecturer": {
+    "officeHours": {
+      "newButton": "Nowy dyżur",
+      "emptyTitle": "Nie masz jeszcze żadnych dyżurów",
+      "emptyText": "Utwórz pierwszy dyżur, aby studenci mogli się zapisywać.",
+      "columns": {
+        "description": "Opis",
+        "period": "Okres",
+        "location": "Miejsce",
+        "futureSlots": "Przyszłe sloty",
+        "bookings": "Rezerwacje",
+        "actions": "Akcje"
+      },
+      "delete": "Usuń",
+      "deleteTitle": "Usunąć ten dyżur?",
+      "deleted": "Dyżur usunięty",
+      "created_one": "Utworzono {{count}} slot",
+      "created_few": "Utworzono {{count}} sloty",
+      "created_many": "Utworzono {{count}} slotów",
+      "created_other": "Utworzono {{count}} slotu"
+    },
+    "newOfficeHour": {
+      "type": "Typ dyżuru",
+      "once": "Jednorazowy",
+      "weekly": "Cykliczny (co tydzień)",
+      "when": "Termin",
+      "date": "Data",
+      "from": "Od",
+      "to": "Do",
+      "weekdays": "Dni tygodnia",
+      "startTime": "Godzina od",
+      "endTime": "Godzina do",
+      "timeHint": "Godziny w czasie polskim, między 06:00 a 22:00.",
+      "slots": "Sloty",
+      "slotDuration": "Długość slotu",
+      "minutes": "{{minutes}} min",
+      "capacity": "Pojemność slotu (1–20 osób)",
+      "place": "Miejsce",
+      "inPerson": "Stacjonarnie",
+      "online": "Online (Teams)",
+      "room": "Numer sali",
+      "roomPlaceholder": "np. Sala 204, bud. B-1",
+      "teamsLink": "Link do spotkania w Teams",
+      "teamsHint": "Utwórz w Teams cykliczne spotkanie »Dyżur« i wklej tutaj jego link.",
+      "note": "Notatka (opcjonalna)",
+      "submit": "Utwórz dyżur",
+      "errors": {
+        "dateRequired": "Wybierz datę",
+        "dateInPast": "Data nie może być w przeszłości",
+        "endDateRequired": "Wybierz datę końcową",
+        "endBeforeStart": "Data „Do” nie może być wcześniejsza niż „Od”",
+        "rangeTooLong": "Okres dyżuru może trwać najwyżej 140 dni",
+        "weekdaysRequired": "Wybierz co najmniej jeden dzień tygodnia",
+        "timeRequired": "Podaj godzinę",
+        "timeOutOfRange": "Dyżur musi mieścić się w godzinach 06:00–22:00",
+        "startAfterEnd": "Godzina rozpoczęcia musi być wcześniejsza niż godzina zakończenia",
+        "notDivisible": "Czas dyżuru musi dzielić się bez reszty na sloty o wybranej długości",
+        "slotDuration": "Wybierz długość slotu",
+        "capacity": "Pojemność musi być liczbą całkowitą od 1 do 20",
+        "locationRequired": "Podaj miejsce (co najmniej 2 znaki)",
+        "locationTooLong": "Miejsce może mieć najwyżej 500 znaków",
+        "onlineLinkHttps": "Link do spotkania online musi zaczynać się od https://",
+        "noteTooLong": "Notatka może mieć najwyżej 500 znaków"
+      }
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Sprawdź poprawność wpisanych danych",
     "UNAUTHENTICATED": "Sesja wygasła. Zaloguj się ponownie",

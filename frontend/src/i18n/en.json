@@ -83,6 +83,101 @@
     "forbidden": "Access denied",
     "notFound": "Page not found"
   },
+  "weekdays": {
+    "short": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "long": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    }
+  },
+  "officeHourDescription": {
+    "once": "One-off",
+    "weekly": "Weekly: {{days}}",
+    "slots": "{{minutes}}-min slots",
+    "people_one": "{{count}} person",
+    "people_few": "{{count}} people",
+    "people_many": "{{count}} people",
+    "people_other": "{{count}} people"
+  },
+  "lecturer": {
+    "officeHours": {
+      "newButton": "New office hours",
+      "emptyTitle": "You have no office hours yet",
+      "emptyText": "Create your first office hours so that students can book them.",
+      "columns": {
+        "description": "Description",
+        "period": "Period",
+        "location": "Location",
+        "futureSlots": "Future slots",
+        "bookings": "Bookings",
+        "actions": "Actions"
+      },
+      "delete": "Delete",
+      "deleteTitle": "Delete these office hours?",
+      "deleted": "Office hours deleted",
+      "created_one": "Created {{count}} slot",
+      "created_few": "Created {{count}} slots",
+      "created_many": "Created {{count}} slots",
+      "created_other": "Created {{count}} slots"
+    },
+    "newOfficeHour": {
+      "type": "Type",
+      "once": "One-off",
+      "weekly": "Recurring (weekly)",
+      "when": "Date and time",
+      "date": "Date",
+      "from": "From",
+      "to": "To",
+      "weekdays": "Days of the week",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "timeHint": "Times in Polish time, between 06:00 and 22:00.",
+      "slots": "Slots",
+      "slotDuration": "Slot length",
+      "minutes": "{{minutes}} min",
+      "capacity": "Slot capacity (1–20 people)",
+      "place": "Location",
+      "inPerson": "In person",
+      "online": "Online (Teams)",
+      "room": "Room",
+      "roomPlaceholder": "e.g. Room 204, building B-1",
+      "teamsLink": "Teams meeting link",
+      "teamsHint": "Create a recurring \"Office hours\" meeting in Teams and paste its link here.",
+      "note": "Note (optional)",
+      "submit": "Create office hours",
+      "errors": {
+        "dateRequired": "Choose a date",
+        "dateInPast": "The date cannot be in the past",
+        "endDateRequired": "Choose an end date",
+        "endBeforeStart": "\"To\" cannot be earlier than \"From\"",
+        "rangeTooLong": "Office hours can last at most 140 days",
+        "weekdaysRequired": "Choose at least one day of the week",
+        "timeRequired": "Enter a time",
+        "timeOutOfRange": "Office hours must be between 06:00 and 22:00",
+        "startAfterEnd": "The start time must be earlier than the end time",
+        "notDivisible": "The time window must divide evenly into slots of the chosen length",
+        "slotDuration": "Choose a slot length",
+        "capacity": "Capacity must be a whole number from 1 to 20",
+        "locationRequired": "Enter a location (at least 2 characters)",
+        "locationTooLong": "The location can have at most 500 characters",
+        "onlineLinkHttps": "An online meeting link must start with https://",
+        "noteTooLong": "The note can have at most 500 characters"
+      }
+    }
+  },
   "errors": {
     "VALIDATION_FAILED": "Please check the data you entered",
     "UNAUTHENTICATED": "Your session has expired. Please sign in again",
