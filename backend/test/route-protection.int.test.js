@@ -9,6 +9,7 @@ const protectedRoutes = [
   { method: 'get', path: '/api/v1/lecturer/office-hours' },
   { method: 'post', path: '/api/v1/lecturer/office-hours' },
   { method: 'delete', path: '/api/v1/lecturer/office-hours/c0000000-0000-4000-8000-000000000001' },
+  { method: 'get', path: '/api/v1/lecturer/schedule?weekStart=2026-11-23' },
   { method: 'get', path: '/api/v1/lecturers' },
   { method: 'get', path: '/api/v1/lecturers/a0000000-0000-4000-8000-000000000002' },
   { method: 'get', path: '/api/v1/lecturers/a0000000-0000-4000-8000-000000000002/slots?weekStart=2026-11-23' },
