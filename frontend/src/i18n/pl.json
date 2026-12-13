@@ -112,6 +112,46 @@
     "people_many": "{{count}} os.",
     "people_other": "{{count}} os."
   },
+  "student": {
+    "dashboard": {
+      "searchLabel": "Szukaj po nazwisku",
+      "searchPlaceholder": "np. Kowalski",
+      "notFound": "Nie znaleziono prowadzącego »{{search}}«",
+      "noLecturers": "Brak prowadzących"
+    },
+    "lecturer": {
+      "weekNavigation": "Wybór tygodnia",
+      "previousWeek": "Poprzedni tydzień",
+      "today": "Dziś",
+      "nextWeek": "Następny tydzień",
+      "week": "Tydzień {{from}} – {{to}}",
+      "noSlotsTitle": "Brak terminów w tym tygodniu",
+      "noSlotsText": "Sprawdź następny tydzień."
+    },
+    "slotBoard": {
+      "noSlots": "Brak terminów"
+    },
+    "slot": {
+      "free": "{{free}}/{{capacity}} wolne",
+      "mine": "Twoja rezerwacja",
+      "FULL": "Brak miejsc",
+      "CANCELLED": "Odwołany",
+      "CLOSED": "Zapisy zamknięte"
+    },
+    "booking": {
+      "title": "Rezerwacja terminu",
+      "lecturer": "Prowadzący",
+      "date": "Data",
+      "time": "Godzina",
+      "place": "Miejsce",
+      "teamsPlace": "Microsoft Teams — link otrzymasz w potwierdzeniu",
+      "topic": "Temat konsultacji",
+      "topicPlaceholder": "Od 3 do 300 znaków, np. pytanie o projekt zaliczeniowy",
+      "successTitle": "Zarezerwowano",
+      "successText": "Zarezerwowano. Potwierdzenie z zaproszeniem do kalendarza wyślemy na Twój e-mail",
+      "goToMyBookings": "Moje rezerwacje"
+    }
+  },
   "lecturer": {
     "officeHours": {
       "newButton": "Nowy dyżur",
