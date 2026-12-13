@@ -31,7 +31,7 @@ export const lecturersRouter = express.Router();
  *                 title: prof. dr hab.
  *                 firstName: Anna
  *                 lastName: Łukasiewicz
- *                 department: Katedra Informatyki
+ *                 department: Instytut Informatyki
  *       400:
  *         description: search longer than 100 characters (VALIDATION_FAILED)
  *         content:
@@ -77,7 +77,7 @@ lecturersRouter.get('/', validate(searchQuerySchema, 'query'), async (req, res) 
  *               title: prof. dr hab.
  *               firstName: Anna
  *               lastName: Łukasiewicz
- *               department: Katedra Informatyki
+ *               department: Instytut Informatyki
  *       400:
  *         description: The id is not a UUID (VALIDATION_FAILED)
  *         content:

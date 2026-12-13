@@ -33,10 +33,10 @@ const TEAMS_LINK_ZIELINSKI = 'https://teams.microsoft.com/l/meetup-join/demo-2';
 // ---------------------------------------------------------------------------
 
 const OTHER_LECTURERS = [
-  { key: 'lukasiewicz', title: 'prof.', firstName: 'Ewa', lastName: 'Łukasiewicz', department: 'Katedra Matematyki' },
-  { key: 'zolkiewski', title: 'dr', firstName: 'Marek', lastName: 'Żółkiewski', department: 'Katedra Fizyki' },
-  { key: 'wisniewska', title: 'dr hab.', firstName: 'Anna', lastName: 'Wiśniewska', department: 'Katedra Informatyki' },
-  { key: 'zielinski', title: 'mgr', firstName: 'Piotr', lastName: 'Zieliński', department: 'Katedra Ekonomii' },
+  { key: 'lukasiewicz', title: 'prof.', firstName: 'Ewa', lastName: 'Łukasiewicz', department: 'Wydział Matematyki, Fizyki i Informatyki' },
+  { key: 'zolkiewski', title: 'dr', firstName: 'Marek', lastName: 'Żółkiewski', department: 'Wydział Matematyki, Fizyki i Informatyki' },
+  { key: 'wisniewska', title: 'dr hab.', firstName: 'Anna', lastName: 'Wiśniewska', department: 'Instytut Informatyki' },
+  { key: 'zielinski', title: 'mgr', firstName: 'Piotr', lastName: 'Zieliński', department: 'Wydział Matematyki, Fizyki i Informatyki' },
 ];
 
 // 16 Polish students + 3 Erasmus students; with Anna Nowak (DEMO_STUDENT) that is 20 students
@@ -82,7 +82,7 @@ function buildUser({ id, email, firstName, lastName, title = null, department = 
 
 function buildUsers() {
   const admin = buildUser(DEMO_ADMIN);
-  const kowalski = buildUser({ ...DEMO_LECTURER, department: 'Katedra Informatyki' });
+  const kowalski = buildUser({ ...DEMO_LECTURER, department: 'Instytut Informatyki' });
   const annaNowak = buildUser({ ...DEMO_STUDENT, department: 'Informatyka, II rok' });
 
   const lecturers = { kowalski };
