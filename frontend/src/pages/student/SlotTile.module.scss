@@ -1,0 +1,53 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-8);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.time {
+  font-weight: 600;
+}
+
+.location {
+  color: var(--color-text-muted);
+}
+
+// green: can be booked
+.free {
+  border-color: var(--color-success);
+  background: var(--color-slot-free);
+
+  &:hover {
+    border-color: var(--color-text);
+  }
+}
+
+// grey: full, cancelled or booking closed
+.unavailable {
+  background: var(--color-slot-unavailable);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.cancelledTime {
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+// blue outline: the student's own booking
+.mine {
+  border-color: var(--color-slot-mine);
+  background: var(--color-surface);
+  color: var(--color-slot-mine);
+
+  &:hover {
+    background: var(--color-background);
+  }
+}

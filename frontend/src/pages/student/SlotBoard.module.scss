@@ -1,0 +1,32 @@
+// 7 day columns; a column is at least 150px wide, so in a narrower window
+// the days wrap to the next row by themselves (no @media rules)
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-12);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.dayTitle {
+  font-size: var(--font-size-md);
+  text-transform: capitalize;
+}
+
+.dayDate {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.noSlots {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

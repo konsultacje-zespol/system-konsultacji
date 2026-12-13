@@ -9,6 +9,8 @@ import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import DevPage from './pages/DevPage.jsx';
 import OfficeHoursPage from './pages/lecturer/OfficeHoursPage.jsx';
 import NewOfficeHourPage from './pages/lecturer/NewOfficeHourPage.jsx';
+import DashboardPage from './pages/student/DashboardPage.jsx';
+import LecturerPage from './pages/student/LecturerPage.jsx';
 
 const routes = [
   { path: '/login', element: <LoginPage /> },
@@ -20,8 +22,8 @@ const routes = [
       {
         element: <RequireRole role="STUDENT" />,
         children: [
-          { path: '/student/dashboard', element: <PlaceholderPage titleKey="pages.studentDashboard" /> },
-          { path: '/student/lecturers/:lecturerId', element: <PlaceholderPage titleKey="pages.lecturerProfile" /> },
+          { path: '/student/dashboard', element: <DashboardPage /> },
+          { path: '/student/lecturers/:lecturerId', element: <LecturerPage /> },
           { path: '/student/bookings', element: <PlaceholderPage titleKey="pages.myBookings" /> },
         ],
       },
