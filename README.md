@@ -3,9 +3,10 @@
 Aplikacja do zapisów na dyżury (konsultacje) prowadzących. Repozytorium ma dwa niezależne projekty:
 
 - `backend/` — API: Node.js 20, Express 5, JavaScript (ES modules), PostgreSQL 16;
-- `frontend/` — aplikacja React 18 + Vite 5 w JavaScripcie, style w SCSS.
+- `frontend/` — aplikacja React 18 + Vite 5 w JavaScripcie, style w SCSS;
+- `e2e/` — testy E2E w Playwright (opis w [`docs/tests.md`](docs/tests.md#testy-e2e)).
 
-Każdy folder ma własny `package.json` — polecenia `npm` uruchamiamy osobno w `backend/` i w `frontend/`.
+Każdy folder ma własny `package.json` — polecenia `npm` uruchamiamy osobno w `backend/`, `frontend/` i `e2e/`.
 
 ## Wymagania
 
@@ -117,7 +118,7 @@ Przygotowane scenariusze:
 | 4 wysłane powiadomienia i 1 nieudane (3 próby, błąd SMTP) | admin → „Logi powiadomień” |
 
 Poza tym scenariuszem dr Kowalski nie ma przyszłych rezerwacji — testy E2E na tym polegają. Zmieniając seed,
-uruchom `npm run test:int` (plik `test/seed-demo.int.test.js` sprawdza te założenia).
+uruchom `npm run test:int` (plik `test/seed-demo.int.test.js` sprawdza te założenia) i testy E2E (`npm test` w `e2e/`).
 
 ## Przydatne polecenia
 
@@ -132,6 +133,8 @@ uruchom `npm run test:int` (plik `test/seed-demo.int.test.js` sprawdza te zało�
 | `frontend/` | `npm run lint` | Sprawdza kod ESLintem |
 | `frontend/` | `npm test` | Testy komponentów (Vitest + jsdom) — opis w [`docs/tests.md`](docs/tests.md#testy-frontendu) |
 | `frontend/` | `npm run build` | Buduje wersję produkcyjną do `dist/` |
+| `e2e/` | `npm test` | Testy E2E w przeglądarce — wymagają działającego backendu i frontendu, **kasują dane** w bazie `konsultacje` (wczytują seed); opis w [`docs/tests.md`](docs/tests.md#testy-e2e) |
+| `e2e/` | `npm run report` | Raport z ostatniego uruchomienia E2E (z zapisem kroków przy błędzie) |
 
 ## Praca z Gitem
 
@@ -149,6 +152,8 @@ Dwa zadania działają równolegle:
 |---|---|
 | `backend` | `npm ci`, `prisma generate`, `npm run lint`, `npm run openapi:check`, `npm run test`, `npm run test:int` (z PostgreSQL 16 i bazą `konsultacje_test` uruchomionymi w CI) |
 | `frontend` | `npm ci`, `npm run lint`, `npm test`, `npm run build` |
+
+Testów E2E (`e2e/`) CI nie uruchamia — uruchamiamy je lokalnie przed końcem sprintu i przed demo.
 
 Pierwszy nieudany krok zatrzymuje zadanie i oznacza PR czerwonym krzyżykiem. Zanim otworzysz PR, uruchom te same
 polecenia lokalnie (tabela „Przydatne polecenia”). Gdy CI jest czerwone: kliknij **Details** przy zadaniu, otwórz
