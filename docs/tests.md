@@ -8,8 +8,9 @@ Backend ma dwa rodzaje testów. Oba uruchamia [Vitest](https://vitest.dev/), a z
 | Jednostkowe | `src/**/*.test.js` (obok testowanego kodu) | niepotrzebna | `npm run test` |
 | Integracyjne | `test/**/*.int.test.js` | `konsultacje_test` w Dockerze | `npm run test:int` |
 
-Frontend ma osobne testy komponentów — opis w sekcji [Testy frontendu](#testy-frontendu) na końcu pliku.
-Wszystkie testy uruchamia też CI przy każdym PR (opis w README, sekcja „CI”).
+Frontend ma osobne testy komponentów — opis w sekcji [Testy frontendu](#testy-frontendu). Całą aplikację w prawdziwej
+przeglądarce sprawdzają testy E2E w folderze `e2e/` — opis w sekcji [Testy E2E](#testy-e2e) na końcu pliku.
+Testy backendu i frontendu uruchamia też CI przy każdym PR (opis w README, sekcja „CI”). Testów E2E CI nie uruchamia.
 
 ## Przed pierwszym uruchomieniem
 
@@ -231,3 +232,67 @@ Nowy test piszesz, kopiując `frontend/src/test/example.test.jsx`. Każdy krok j
 
 Plik testu umieść obok testowanego komponentu, np. `src/pages/MyBookingsPage.test.jsx`. Ostrzeżenia
 „React Router Future Flag Warning” w wyniku testów są niegroźne.
+
+## Testy E2E
+
+Testy E2E (end-to-end) klikają aplikację w prawdziwej przeglądarce, tak jak student. Używają
+[Playwrighta](https://playwright.dev/) (tylko Chromium) i leżą w osobnym projekcie `e2e/` z własnym `package.json`.
+Uruchamiamy je **tylko lokalnie** — przed końcem sprintu i przed demo. CI ich nie uruchamia.
+
+| Plik | Co robi |
+|---|---|
+| `e2e/playwright.config.js` | Adres frontendu `http://localhost:5173`, jeden test naraz, `trace` przy błędzie |
+| `e2e/global-setup.js` | Raz przed testami: sprawdza, czy działa Mailpit, backend i frontend, potem `prisma migrate deploy`, `prisma db seed` i czyści skrzynkę Mailpit |
+| `e2e/helpers.js` | `loginAsDemoStudent(page)`, `loginAsUser(page, 'Imię Nazwisko')`, `waitForEmail(do, fragmentTematu)` |
+| `e2e/booking.spec.js` | Scenariusze rezerwacji (tabela niżej) |
+
+| Scenariusz | Co sprawdza |
+|---|---|
+| Rezerwacja w 3 krokach | Anna Nowak otwiera dr. Kowalskiego, przechodzi na następny tydzień, klika pierwszy wolny kafelek, wpisuje temat i „Potwierdź” → widzi „Zarezerwowano…” w mniej niż 30 s; potem e-mail „Potwierdzenie…” w Mailpicie |
+| Wyścig o ostatnie miejsce | Dwóch studentów (Szymon Mazur, Natalia Krawczyk) w dwóch osobnych przeglądarkach otwiera ten sam slot (pojemność 1). Pierwszy potwierdza → sukces, drugi → toast „Ten termin nie jest już dostępny” |
+| Brak dostępu | Student wchodzi na `/lecturer/schedule` → trafia na `/403` |
+
+**Uwaga:** `global-setup.js` uruchamia seed, czyli **kasuje wszystkie dane w bazie `konsultacje`** i wczytuje dane demo.
+
+### Pierwsze uruchomienie (tylko raz)
+
+W folderze `e2e/`:
+
+```powershell
+npm install
+npx playwright install chromium
+```
+
+Drugie polecenie pobiera przeglądarkę Chromium dla Playwrighta (ok. 150 MB).
+
+### Uruchamianie
+
+Muszą działać trzy rzeczy, każda w osobnym oknie PowerShell:
+
+1. Baza i Mailpit — w głównym folderze `docker compose up -d`.
+2. Backend — w `backend/` polecenie `npm run dev` (w `.env` musi być `OUTBOX_ENABLED=true`, inaczej e-maile nie wyjdą).
+3. Frontend — w `frontend/` polecenie `npm run dev`.
+
+Potem w `e2e/`:
+
+```powershell
+npm test
+```
+
+Wynik `3 passed` oznacza sukces. Jeśli coś nie działa, test kończy się komunikatem, co trzeba uruchomić.
+Po nieudanym teście raport z nagraniem kroków (trace) otworzysz poleceniem:
+
+```powershell
+npm run report
+```
+
+Raport i zapisy błędów (`playwright-report/`, `test-results/`) są w `.gitignore`.
+
+### Pisanie nowego testu E2E
+
+- Elementy szukamy tak, jak widzi je użytkownik: `page.getByRole('button', { name: 'Potwierdź' })`,
+  `page.getByLabel('Temat konsultacji')`, `page.getByText('…')`. Teksty są po polsku (domyślny język aplikacji).
+  Selektorów CSS używamy tylko wtedy, gdy nie ma innej drogi.
+- Nie dodajemy `waitForTimeout` — `expect(...).toBeVisible()` sam czeka, aż element się pojawi.
+- Dane bierzemy z seeda (sekcja „Dane demo” w README). Zmiana seeda może popsuć E2E, więc po każdej zmianie
+  w `backend/src/seed/seed-demo.js` uruchom też `npm test` w `e2e/`.
