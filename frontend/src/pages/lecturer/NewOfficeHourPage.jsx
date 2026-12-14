@@ -21,6 +21,8 @@ import styles from './NewOfficeHourPage.module.scss';
 const SLOT_DURATIONS = [10, 15, 20, 30, 45, 60];
 const WEEKDAYS = ['1', '2', '3', '4', '5', '6', '7'];
 
+const RECURRENCE_DEPS = ['endDate', 'weekdays'];
+
 // defaults from the plan: tomorrow, 14:00–16:00, 15 min, 1 person, in person
 function getDefaultValues() {
   const tomorrow = addDays(new Date(), 1);
@@ -83,6 +85,8 @@ export default function NewOfficeHourPage() {
   } = useForm({
     resolver: zodResolver(officeHourSchema),
     defaultValues: getDefaultValues(),
+    // a field is checked when the lecturer leaves it, and after that on every change
+    mode: 'onTouched',
   });
 
   // watch() re-renders the page when these fields change, so the form can show or hide parts of itself
@@ -157,11 +161,11 @@ export default function NewOfficeHourPage() {
           <legend className={styles.legend}>{t('lecturer.newOfficeHour.type')}</legend>
           <div className={styles.optionRow}>
             <label className={styles.option}>
-              <input type="radio" value="ONCE" {...register('recurrence')} />
+              <input type="radio" value="ONCE" {...register('recurrence', { deps: RECURRENCE_DEPS })} />
               {t('lecturer.newOfficeHour.once')}
             </label>
             <label className={styles.option}>
-              <input type="radio" value="WEEKLY" {...register('recurrence')} />
+              <input type="radio" value="WEEKLY" {...register('recurrence', { deps: RECURRENCE_DEPS })} />
               {t('lecturer.newOfficeHour.weekly')}
             </label>
           </div>
@@ -177,7 +181,7 @@ export default function NewOfficeHourPage() {
               type="date"
               label={isWeekly ? t('lecturer.newOfficeHour.from') : t('lecturer.newOfficeHour.date')}
               error={getFieldError('startDate')}
-              {...register('startDate')}
+              {...register('startDate', { deps: ['endDate'] })}
             />
             {isWeekly && (
               <TextField
@@ -210,7 +214,7 @@ export default function NewOfficeHourPage() {
               step="300"
               label={t('lecturer.newOfficeHour.startTime')}
               error={getFieldError('startTime')}
-              {...register('startTime')}
+              {...register('startTime', { deps: ['endTime'] })}
             />
             <TextField
               type="time"
@@ -230,7 +234,7 @@ export default function NewOfficeHourPage() {
             <Select
               label={t('lecturer.newOfficeHour.slotDuration')}
               error={getFieldError('slotDurationMin')}
-              {...register('slotDurationMin', { valueAsNumber: true })}
+              {...register('slotDurationMin', { valueAsNumber: true, deps: ['endTime'] })}
             >
               {SLOT_DURATIONS.map((minutes) => (
                 <option key={minutes} value={minutes}>
@@ -254,11 +258,11 @@ export default function NewOfficeHourPage() {
           <legend className={styles.legend}>{t('lecturer.newOfficeHour.place')}</legend>
           <div className={styles.optionRow}>
             <label className={styles.option}>
-              <input type="radio" value="IN_PERSON" {...register('mode')} />
+              <input type="radio" value="IN_PERSON" {...register('mode', { deps: ['location'] })} />
               {t('lecturer.newOfficeHour.inPerson')}
             </label>
             <label className={styles.option}>
-              <input type="radio" value="ONLINE" {...register('mode')} />
+              <input type="radio" value="ONLINE" {...register('mode', { deps: ['location'] })} />
               {t('lecturer.newOfficeHour.online')}
             </label>
           </div>
