@@ -16,6 +16,9 @@ const protectedRoutes = [
   { method: 'post', path: '/api/v1/bookings' },
   { method: 'get', path: '/api/v1/bookings/mine' },
   { method: 'get', path: '/api/v1/bookings/e0000000-0000-4000-8000-000000000001/calendar.ics' },
+  { method: 'post', path: '/api/v1/admin/demo/reset' },
+  { method: 'get', path: '/api/v1/admin/outbox' },
+  { method: 'post', path: '/api/v1/admin/outbox/f0000000-0000-4000-8000-000000000001/retry' },
 ];
 
 describe('route protection', () => {
