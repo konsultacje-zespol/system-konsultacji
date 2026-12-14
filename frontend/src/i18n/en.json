@@ -150,6 +150,32 @@
       "successTitle": "Booked",
       "successText": "Booked. We will send a confirmation with a calendar invitation to your e-mail",
       "goToMyBookings": "My bookings"
+    },
+    "myBookings": {
+      "tabsLabel": "Booking type",
+      "tabs": {
+        "upcoming": "Upcoming",
+        "past": "History",
+        "cancelled": "Cancelled"
+      },
+      "columns": {
+        "dateTime": "Date and time",
+        "lecturer": "Lecturer",
+        "topic": "Topic",
+        "place": "Place",
+        "status": "Status",
+        "actions": "Actions",
+        "cancelReason": "Cancellation reason",
+        "cancelledBy": "Cancelled by"
+      },
+      "empty": {
+        "upcoming": "You have no upcoming bookings",
+        "past": "You have no past consultations yet",
+        "cancelled": "You have no cancelled bookings"
+      },
+      "downloadIcs": "Download .ics",
+      "cancelledByStudent": "You",
+      "cancelledByLecturer": "Lecturer"
     }
   },
   "lecturer": {

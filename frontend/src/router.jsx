@@ -11,6 +11,7 @@ import OfficeHoursPage from './pages/lecturer/OfficeHoursPage.jsx';
 import NewOfficeHourPage from './pages/lecturer/NewOfficeHourPage.jsx';
 import DashboardPage from './pages/student/DashboardPage.jsx';
 import LecturerPage from './pages/student/LecturerPage.jsx';
+import MyBookingsPage from './pages/student/MyBookingsPage.jsx';
 
 const routes = [
   { path: '/login', element: <LoginPage /> },
@@ -24,7 +25,7 @@ const routes = [
         children: [
           { path: '/student/dashboard', element: <DashboardPage /> },
           { path: '/student/lecturers/:lecturerId', element: <LecturerPage /> },
-          { path: '/student/bookings', element: <PlaceholderPage titleKey="pages.myBookings" /> },
+          { path: '/student/bookings', element: <MyBookingsPage /> },
         ],
       },
       {

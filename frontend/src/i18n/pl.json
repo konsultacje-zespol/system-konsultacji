@@ -150,6 +150,32 @@
       "successTitle": "Zarezerwowano",
       "successText": "Zarezerwowano. Potwierdzenie z zaproszeniem do kalendarza wyślemy na Twój e-mail",
       "goToMyBookings": "Moje rezerwacje"
+    },
+    "myBookings": {
+      "tabsLabel": "Rodzaj rezerwacji",
+      "tabs": {
+        "upcoming": "Nadchodzące",
+        "past": "Historia",
+        "cancelled": "Odwołane"
+      },
+      "columns": {
+        "dateTime": "Data i godzina",
+        "lecturer": "Prowadzący",
+        "topic": "Temat",
+        "place": "Miejsce",
+        "status": "Status",
+        "actions": "Akcje",
+        "cancelReason": "Powód odwołania",
+        "cancelledBy": "Kto odwołał"
+      },
+      "empty": {
+        "upcoming": "Nie masz nadchodzących rezerwacji",
+        "past": "Nie masz jeszcze zakończonych konsultacji",
+        "cancelled": "Nie masz odwołanych rezerwacji"
+      },
+      "downloadIcs": "Pobierz .ics",
+      "cancelledByStudent": "Ty",
+      "cancelledByLecturer": "Prowadzący"
     }
   },
   "lecturer": {

@@ -1,0 +1,15 @@
+.noWrap {
+  white-space: nowrap;
+}
+
+.topic {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
