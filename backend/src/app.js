@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import express from 'express';
 import pinoHttp from 'pino-http';
 import swaggerUi from 'swagger-ui-express';
+import { adminRouter } from './admin/admin.routes.js';
 import { openapiSpec } from './docs/openapi.js';
 import { authRouter, publicAuthRouter } from './auth/auth.routes.js';
 import { bookingsRouter } from './bookings/bookings.routes.js';
@@ -48,6 +49,7 @@ export function createApp() {
   api.use('/lecturers', requireRole(Role.STUDENT), lecturersRouter);
   api.use('/bookings', requireRole(Role.STUDENT), bookingsRouter);
   api.use('/bookings', requireRole(Role.STUDENT), calendarRouter);
+  api.use('/admin', requireRole(Role.ADMIN), adminRouter);
 
   app.use('/api/v1', api);
 
